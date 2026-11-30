@@ -1,0 +1,11 @@
+defect_detector:
+  ros__parameters:
+    project_root: "/home/USER/drone-inspection"   # <- change to where you cloned the repo
+    weights: "models/best.pt"                      # use models/best.engine on the Jetson
+    anomaly_model: "models/patchcore.pt"           # "" disables the anomaly branch (ablation run)
+    image_topic: "/camera/image_raw"
+    gps_topic: "/gps/fix"
+    imgsz: 640
+    conf_low: 0.05
+    conf_high: 0.25
+    log_dir: "/home/USER/inspection_logs"

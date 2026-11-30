@@ -1,0 +1,36 @@
+# Unified class list for the whole project (Objective 1: >= 5 defect categories).
+# Every source dataset is re-mapped onto these IDs by src/02_merge_datasets.py.
+names:
+  0: crack
+  1: spallation
+  2: efflorescence
+  3: exposed_bars
+  4: corrosion_stain
+  5: insulator_damage   # from Roboflow power-line datasets
+  6: rust               # from Roboflow steel/tower datasets
+
+# Classes you treat as "rare" when reporting Objective 3 (+5pp recall).
+# Fill this in AFTER running src/03_eda.py — pick the 2-3 classes with the fewest boxes.
+rare_classes: [3, 5]
+
+# How each source's class names map onto the unified names above.
+# Left side = name as it appears in the source dataset (lower-case), right side = unified name.
+# Anything not listed is dropped (and reported) so you never silently mix labels.
+source_maps:
+  codebrim:
+    crack: crack
+    spallation: spallation
+    efflorescence: efflorescence
+    exposedbars: exposed_bars
+    corrosionstain: corrosion_stain
+  roboflow_insulator:
+    broken: insulator_damage
+    insulator-damage: insulator_damage
+    flashover: insulator_damage
+  roboflow_rust:
+    rust: rust
+    corrosion: rust
+  airsim:
+    crack: crack
+    rust: rust
+    exposed_bars: exposed_bars

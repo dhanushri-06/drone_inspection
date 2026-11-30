@@ -1,17 +1,20 @@
-# Install PyTorch first, matching your CUDA version: https://pytorch.org/get-started/locally/
+# Core (install PyTorch first from https://pytorch.org with the CUDA version that matches your GPU)
 torch>=2.1
 torchvision>=0.16
-ultralytics>=8.2
+ultralytics>=8.2        # YOLOv8 (also gives you YOLO11 for an extra comparison)
 opencv-python>=4.8
 numpy
 pandas
-pyyaml
-scikit-learn
 matplotlib
+seaborn
+scikit-learn
+scipy
 tqdm
-mlflow>=2.9
+pyyaml
+lxml                    # CODEBRIM XML annotations
+mlflow>=2.10            # experiment tracking
 onnx
-onnxruntime
-pytest
-# Simulation only (not needed for training):
-# airsim   (see simulation/README notes in the main README)
+onnxruntime             # CPU ONNX benchmark (use onnxruntime-gpu on a CUDA machine)
+# Simulation mission control (install only on the machine that runs PX4 SITL)
+# mavsdk
+tqdm

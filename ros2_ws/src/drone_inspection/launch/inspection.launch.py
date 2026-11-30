@@ -1,18 +1,22 @@
+"""ros2 launch drone_inspection inspection.launch.py [replay:=/path/to/images_or_video]"""
+import os
+
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    params = os.path.join(get_package_share_directory("drone_inspection"), "config", "params.yaml")
+    replay = LaunchConfiguration("replay")
     return LaunchDescription([
-        DeclareLaunchArgument("weights", default_value="models/best.pt"),
-        DeclareLaunchArgument("anomaly_model", default_value="models/anomaly_patchcore.pt"),
-        DeclareLaunchArgument("image_topic", default_value="/camera/image_raw"),
-        DeclareLaunchArgument("use_airsim_bridge", default_value="false"),
-        Node(package="drone_inspection", executable="inspection_node", output="screen",
-             parameters=[{"weights": LaunchConfiguration("weights"),
-                          "anomaly_model": LaunchConfiguration("anomaly_model"),
-                          "image_topic": LaunchConfiguration("image_topic")}]),
-        # Start this one manually when using AirSim:  ros2 run drone_inspection airsim_camera_bridge
+        DeclareLaunchArgument("replay", default_value="", description="video/image folder to replay instead of a camera"),
+        Node(package="drone_inspection", executable="detector_node", name="defect_detector",
+             parameters=[params], output="screen"),
+        Node(package="drone_inspection", executable="video_publisher", name="video_publisher",
+             parameters=[{"source": replay, "fps": 10.0}], output="screen",
+             condition=IfCondition(PythonExpression(["'", replay, "' != ''"]))),
     ])
