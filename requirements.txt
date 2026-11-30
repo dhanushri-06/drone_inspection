@@ -1,0 +1,17 @@
+# Install PyTorch first, matching your CUDA version: https://pytorch.org/get-started/locally/
+torch>=2.1
+torchvision>=0.16
+ultralytics>=8.2
+opencv-python>=4.8
+numpy
+pandas
+pyyaml
+scikit-learn
+matplotlib
+tqdm
+mlflow>=2.9
+onnx
+onnxruntime
+pytest
+# Simulation only (not needed for training):
+# airsim   (see simulation/README notes in the main README)
